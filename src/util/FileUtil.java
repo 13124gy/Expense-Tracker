@@ -1,15 +1,13 @@
 package util;
 import mode1.Record;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+
+import java.io.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class FileUtil {
-    private static  final String FILE_PATH ="../data/records.txt";
+    private static  final String FILE_PATH ="data/records.txt";
     public static List<Record> loadRecords(){
         List<Record> records = new ArrayList<>();
         File file = new File(FILE_PATH);
@@ -33,5 +31,19 @@ public class FileUtil {
         }
         return records;
     }
-
+public static void  saveRecords(List<Record>records){
+        File file = new File(FILE_PATH);
+        File parent = file.getParentFile();
+        if (!parent.exists()){
+            parent.mkdir();
+        }
+        try(BufferedWriter writer = new BufferedWriter(new FileWriter(file))){
+                for (Record record:records){
+                    writer.write(record.toString());
+                    writer.newLine();
+                }
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+}
 }
